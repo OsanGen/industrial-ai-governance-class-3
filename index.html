@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+  <meta name="description" content="Explore how a fictional robot fleet handles inference placement, wireless outages and update decisions in Lesson 3 of Industrial AI Governance.">
+  <title>Lesson 3 · Industrial AI Governance</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="preload" href="assets/camera.png" as="image">
+  <link rel="preload" href="assets/server.png" as="image">
+  <link rel="preload" href="assets/robot.png" as="image">
+  <script defer src="lesson.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="demo.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main id="viewport" aria-label="Industrial AI Governance, Lesson 3">
+    <article id="stage" tabindex="-1">
+      <noscript><a href="current-class.pdf">Open the 44-page reading copy</a></noscript>
+    </article>
+  </main>
+  <nav id="controls" aria-label="Presentation controls">
+    <div class="tools">
+      <label class="picker">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><path d="M13 6h8m-8 3h5m-5 7h8m-8 3h5"/></svg>
+        <span>Slides</span><select id="jump" aria-label="Jump to a slide"></select>
+      </label>
+      <button id="tools" aria-haspopup="dialog" aria-label="Presentation tools" title="Presentation tools">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="dots"><circle cx="4" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/></svg>
+      </button>
+      <button id="full" aria-label="Full screen" title="Full screen (F)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      </button>
+    </div>
+    <div id="middle">
+      <span id="route"></span><span id="count"></span>
+      <button id="extra" hidden></button>
+    </div>
+    <div class="movement">
+      <button id="back" title="Previous (Left arrow)" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>Previous</span></button>
+      <button id="next" class="primary" title="Next (Right arrow)"><span>Next</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </div>
+  </nav>
+  <dialog id="options" aria-labelledby="tools-title">
+    <form method="dialog"><button aria-label="Close tools" class="dismiss">×</button></form>
+    <h2 id="tools-title">Presentation tools</h2>
+    <a id="pdf" href="current-class.pdf" target="_blank" rel="noopener">Current class PDF <span>↗</span></a>
+    <button id="print">Print this view</button>
+    <button id="fit" aria-pressed="false">Fit full slide on a small screen</button>
+    <button id="still" aria-pressed="false">Reduce motion</button>
+    <p>Use the arrow keys to move. Home and End jump to the first and last available slides. F toggles full screen. Escape closes a preview or demo.</p>
+  </dialog>
+  <p id="update" role="status" class="sr"></p>
+  <p id="warning" role="alert" hidden></p>
+</body>
+</html>
+

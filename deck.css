@@ -1,0 +1,120 @@
+:root {
+  --ink:#20242b; --muted:#525d6b; --line:#d7dde5; --soft:#f6f8fa;
+  --sky:#dceffd; --mint:#d4f3e5; --butter:#fff2be; --blush:#f8dce8;
+  font:400 16px/1.45 Inter,Arial,sans-serif; color:var(--ink); background:white;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,h3,p,figure {margin:0}
+body {height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+a,button,select {font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,.picker {display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;
+  background:white;font-size:14px;font-weight:600;line-height:1.2;padding:10px 14px;min-height:42px;border-radius:10px}
+button:hover:not(:disabled),.picker:hover {background:var(--soft);border-color:var(--line)}
+button:disabled {opacity:.48;cursor:default}
+button.primary {color:white;background:var(--ink);padding-inline:20px}
+button.primary:hover:not(:disabled) {background:#384350}
+button.primary:disabled {opacity:1;background:var(--soft);color:var(--muted)}
+:focus-visible,.picker:focus-within {outline:3px solid #2264aa;outline-offset:3px}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#viewport {position:relative;min-height:0;overflow:hidden;display:grid;place-items:center}
+#stage {position:absolute;width:1280px;height:720px;overflow:hidden;transform:scale(var(--scale,1));
+  background:white;outline:none;font-kerning:none;-webkit-font-smoothing:antialiased;font-optical-sizing:none}
+#stage > section {position:absolute;inset:0;overflow:hidden}
+.mast {position:absolute;top:52px;left:64px;display:flex;align-items:center;white-space:pre;color:var(--muted);
+  font-size:12px;line-height:17px;font-weight:600;text-transform:uppercase}
+.mast::before {content:"";display:block;flex:none;width:72px;height:17px;transform:skewX(-20deg);
+  margin:0 12px 0 3px;background:linear-gradient(90deg,var(--sky) 15px,transparent 15px 19px,
+  var(--mint) 19px 34px,transparent 34px 38px,var(--butter) 38px 53px,transparent 53px 57px,var(--blush) 57px)}
+.title {position:absolute;top:99px;padding-top:1px;left:64px;width:1152px;line-height:1;font-family:Sora,Arial,sans-serif;
+  font-size:54px;font-weight:700;letter-spacing:-.046em;white-space:nowrap}
+mark {color:inherit;background:linear-gradient(transparent var(--start,61%),var(--accent,var(--sky)) var(--start,61%) var(--end,94%),transparent var(--end,94%));
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.title mark {display:inline-block}
+.copy,.figure-label {position:absolute;white-space:nowrap}
+.copy {font-size:24px;line-height:1.4;margin-top:-4.7px}
+.copy span,.figure-label span {display:block}
+.figure {position:absolute;top:194px;left:704px;width:512px;height:460px}
+.figure > svg {display:block;position:absolute;inset:0}
+.figure-label {font-size:18px;line-height:1.26;margin-top:-1.8px}
+.reference {position:absolute;bottom:23px;right:64px;color:#728096;font-size:12px;line-height:17px}
+#controls {display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e3e7ed;
+  padding:10px max(18px,4.5vw) max(10px,env(safe-area-inset-bottom));gap:8px;background:white}
+#controls svg {display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#controls svg.dots {fill:currentColor;stroke:none}
+.tools,.movement,#middle {display:flex;gap:6px;align-items:center}
+.tools,.movement {min-width:0}
+.tools button {padding:10px}
+.picker {position:relative;border-color:var(--line)}
+.picker select {position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
+#middle {color:var(--muted);font-size:14px;gap:14px}
+#count {font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+#extra {background:var(--butter);color:var(--ink);min-height:38px}
+#extra:hover {border-color:#a78a36}
+#next:disabled svg {display:none}
+#warning {position:fixed;top:12px;right:12px;max-width:90vw;padding:10px 18px;border-radius:8px;background:var(--butter);font-size:14px}
+dialog {width:min(425px,92vw);padding:24px;border:1px solid var(--line);border-radius:18px;color:var(--ink);
+  box-shadow:0 12px 55px #20242b20}
+dialog::backdrop {background:#20242b50}
+dialog h2 {font:700 23px/1.25 Sora,sans-serif;letter-spacing:-.04em;margin:8px 0 22px}
+dialog .dismiss {position:absolute;top:16px;right:16px;font-size:22px;padding-inline:12px}
+dialog > a,dialog > button {display:flex;width:100%;align-items:center;justify-content:space-between;
+  font-size:15px;text-decoration:none;border-radius:0;font-weight:550;padding:14px 4px;border:none;border-top:1px solid var(--line)}
+dialog > a:hover {background:var(--soft)}
+dialog p {color:var(--muted);font-size:14px;line-height:1.6;margin-top:15px}
+dialog [aria-pressed="true"]::after {content:"✓"}
+.preview img {display:block;width:100%;height:100%;object-fit:contain}
+body:fullscreen #controls,body.full #controls {position:fixed;bottom:0;left:0;right:0;
+  opacity:0;transition:opacity .16s}
+body:fullscreen #controls:hover,body:fullscreen #controls:focus-within,body.full #controls:hover,
+body.full #controls:focus-within,body.show-tools #controls {opacity:1}
+@media(max-width:980px){
+  #route,.movement #back span {display:none}
+  #controls {padding-inline:12px}
+  #next {padding-inline:12px}
+}
+@media(max-width:680px){
+  #controls {flex-wrap:wrap;gap:4px;padding:7px 10px max(7px,env(safe-area-inset-bottom))}
+  .picker span {display:none}
+  .tools,.movement {gap:2px}
+  #middle {font-size:13px;gap:8px}
+  #middle:has(#extra:not([hidden])) {width:100%;order:-1;justify-content:space-between;padding-inline:4px}
+  #extra {padding:7px 10px;min-height:32px;font-size:13px}
+  #back,.picker,.tools button {padding:9px}
+  #next {padding-inline:10px;font-size:13px}
+  #next:disabled {max-width:130px}
+  #next svg {display:none}
+  .tools #full {display:none}
+}
+@media(max-width:360px){#count {font-size:12px} #controls{padding-inline:4px} #back,.picker,.tools button{padding:7px}}
+/* Phones use the same words in a scrolling column with the diagram still to scale. */
+body.reading #viewport {display:block;overflow:auto}
+body.reading #stage,body.reading #stage > section {position:relative;width:100%;height:auto;transform:none;overflow:visible}
+body.reading #stage > section {padding:clamp(16px,5vw,34px)}
+body.reading .mast {position:static;white-space:normal;font-size:clamp(9px,2.55vw,12px);margin:8px 0 20px}
+body.reading .mast::before {width:44px;margin:0 9px 0 2px;height:13px;
+  background:linear-gradient(90deg,var(--sky) 20%,white 20% 26%,var(--mint) 26% 46%,white 46% 53%,var(--butter) 53% 73%,white 73% 80%,var(--blush) 80%)}
+body.reading .title,body.reading .copy {position:static;width:auto!important;height:auto!important;white-space:normal}
+body.reading .title {font-size:clamp(30px,7.6vw,46px);line-height:1.1;margin-bottom:26px}
+body.reading .title mark {display:inline}
+body.reading .copy {font-size:clamp(18px,4.8vw,24px);margin:0 0 14px;line-height:1.48}
+body.reading .copy span {display:inline}
+body.reading .figure-frame {position:relative;max-width:512px;aspect-ratio:512/460;margin:6px auto 0}
+body.reading .figure {inset:0;transform-origin:top left;transform:scale(var(--figure-scale,1))}
+body.reading .reference {display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page {size:1280px 720px;margin:0}
+@media print {
+  body:not(.printing-other),#viewport {display:block!important;width:1280px!important;height:720px!important;overflow:hidden!important}
+  #stage {transform:none!important;position:relative!important}
+  #controls,dialog,#update,#warning {display:none!important}
+  * {print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none!important}
+}
+
+body.reading #viewport {overflow-x:hidden}
+body.reading .title {text-wrap:balance}
+body.reading .preview {padding:0!important}
+body.reading .preview img {height:auto}
+/* With scripting off only the local reading copy is actionable. */
+body:has(#stage noscript a) #controls {display:none}
+body:has(#stage noscript a) #stage {position:static;width:auto;height:auto;padding:2rem}
