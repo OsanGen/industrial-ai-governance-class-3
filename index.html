@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; style-src 'self' 'unsafe-inline'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Explore how a fictional robot fleet handles inference placement, wireless outages and update decisions in Lesson 3 of Industrial AI Governance.">
   <title>Lesson 3 · Industrial AI Governance</title>
   <link rel="icon" href="data:,">
@@ -13,12 +13,15 @@
   <link rel="stylesheet" href="deck.css">
   <link rel="stylesheet" href="demo.css">
   <link rel="preload" href="assets/camera.png" as="image">
-  <link rel="preload" href="assets/server.png" as="image">
-  <link rel="preload" href="assets/robot.png" as="image">
   <script defer src="lesson.js"></script>
   <script defer src="engine.js"></script>
   <script defer src="demo.js"></script>
   <script defer src="player.js"></script>
+  <noscript><style>
+    #controls{display:none}
+    #stage{position:static;width:auto;height:auto;padding:2rem}
+    #stage a{display:block;padding:18px;border-radius:10px;background:#dceffd}
+  </style></noscript>
 </head>
 <body>
   <main id="viewport" aria-label="Industrial AI Governance, Lesson 3">
