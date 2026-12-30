@@ -105,7 +105,10 @@
     }
     state = s;
     allowed = permit;
+    Studio.stop(stage);
+    Studio.layout(page,s);
     stage.replaceChildren(page);
+    updateMotion();
     stage.dataset.key = s.step ? Demo.key(s) : s.key;
     stage.dataset.route = s.route;
     if (!sameView) {
@@ -147,6 +150,24 @@
     } else if (focusKey) stage.focus({preventScroll:true});
     if (!sameView && document.body.classList.contains('full')) toolbar();
   }
+  // If a still is missing from a copied folder, the original figure and all
+  // native controls remain usable. Movie errors alone keep the new still.
+  stage.addEventListener('error',event=>{
+    if (!stage.contains(event.target) || !event.target.matches?.('.render img') || state.preview) return;
+    Studio.stop(stage);
+    stage.replaceChildren(state.step ? Demo.view(state) : teachingView(state));
+    fitStage();
+  },true);
+  const paper=matchMedia('print');
+  const systemMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  function updateMotion(){
+    const quiet=printing||paper.matches||reduce||systemMotion.matches;
+    if(quiet)stage.getAnimations({subtree:true}).forEach(a=>a.cancel());
+    Studio.play(stage,quiet);
+  }
+  paper.addEventListener('change',updateMotion);
+  systemMotion.addEventListener('change',updateMotion);
+  document.addEventListener('visibilitychange',updateMotion);
   function send(type,action) {
     if (!window.opener?.closed) window.opener?.postMessage({token,type,action},Deck.origin);
   }
@@ -211,10 +232,10 @@
     options.showModal();
   };
   el('fit').onclick = () => { fit = !fit; fitStage(); save(); options.close(); };
-  el('still').onclick = () => { reduce = !reduce; save(); options.close(); };
+  el('still').onclick = () => { reduce = !reduce; updateMotion(); save(); options.close(); };
   el('print').onclick = () => { options.close(); window.print(); };
-  addEventListener('beforeprint', () => { printing=true;fitStage(); });
-  addEventListener('afterprint', () => { printing=false;fitStage(); });
+  addEventListener('beforeprint', () => { printing=true;updateMotion();fitStage(); });
+  addEventListener('afterprint', () => { printing=false;updateMotion();fitStage(); });
   addEventListener('keydown',e => {
     if (options.open || !active) return;
     if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey && !e.altKey) return fullscreen();

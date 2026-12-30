@@ -113,7 +113,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-01.bridge.body1",
-     "text": "Recall one boundary from Activity 2.",
+     "text": "Choose a location with the decision tree.",
      "box": [
       5.0,
       54.63611,
@@ -271,7 +271,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-01.boundary_check.body1",
-     "text": "Either location remains a candidate if the whole route stays inside the allowed boundary.",
+     "text": "Either location could work if the whole image path stays inside the factory.",
      "box": [
       5.0,
       49.96944,
@@ -281,13 +281,13 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      8,
+      7,
       6
      ]
     },
     {
      "id": "SLD-L03-01.boundary_check.body2",
-     "text": "Access, storage and support-copy controls still apply.",
+     "text": "Check access, storage and support copies.",
      "box": [
       5.0,
       61.73611,
@@ -295,11 +295,7 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      6,
-      1
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-01.boundary_check.visual.label.01",
@@ -461,7 +457,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-01.wireless_check.body1",
-     "text": "The site computer loses this input when it depends on the failed link.",
+     "text": "The site computer loses its feed if it relies on the broken link.",
      "box": [
       5.0,
       49.96944,
@@ -477,7 +473,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-01.wireless_check.body2",
-     "text": "A direct local path could continue, subject to its own checks.",
+     "text": "The direct path may still work. Check it separately.",
      "box": [
       5.0,
       61.73611,
@@ -487,8 +483,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      9,
-      2
+      6,
+      3
      ]
     },
     {
@@ -546,7 +542,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-01.name_and_case.body1",
-     "text": "Inference means using an input to produce a model result.",
+     "text": "Inference turns an input into a model result.",
      "box": [
       5.0,
       46.41944,
@@ -554,11 +550,7 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      8,
-      2
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-01.name_and_case.body2",
@@ -574,7 +566,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-01.name_and_case.body3",
-     "text": "Next case: Meridian’s robot fleet, with its own rules.",
+     "text": "Next, follow a request at Meridian.",
      "box": [
       5.0,
       65.28611,
@@ -582,11 +574,7 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      8,
-      1
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-01.name_and_case.visual.label.01",
@@ -663,7 +651,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-02.fleet.body2",
-     "text": "The proposed model would assist with reflective packaging and crowded aisles.",
+     "text": "The model would suggest routes through crowded aisles near reflective packaging.",
      "box": [
       5.0,
       53.51944,
@@ -673,13 +661,13 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      7,
-      4
+      6,
+      5
      ]
     },
     {
      "id": "SLD-L03-02.fleet.body3",
-     "text": "Its route suggestion remains subject to independent movement controls.",
+     "text": "Separate controls can refuse movement.",
      "box": [
       5.0,
       65.28611,
@@ -687,11 +675,7 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      6,
-      3
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-02.fleet.visual.label.01",
@@ -756,7 +740,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-02.north.body1",
-     "text": "40 robots with newer, standardized compute.",
+     "text": "40 robots use newer, standard hardware.",
      "box": [
       5.0,
       46.41944,
@@ -768,7 +752,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-02.north.body2",
-     "text": "Stable facility network and planned maintenance windows.",
+     "text": "Stable network and planned maintenance.",
      "box": [
       5.0,
       53.51944,
@@ -776,15 +760,11 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      6,
-      1
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-02.north.body3",
-     "text": "A separate test zone is available. Compatibility is unverified.",
+     "text": "Separate test area. Compatibility unknown.",
      "box": [
       5.0,
       65.28611,
@@ -792,11 +772,7 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      8,
-      1
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-02.north.visual.label.01",
@@ -849,7 +825,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-02.central.body1",
-     "text": "50 robots with older and newer compute.",
+     "text": "50 robots use older and newer hardware.",
      "box": [
       5.0,
       48.75278,
@@ -861,7 +837,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-02.central.body2",
-     "text": "Some aisles have intermittent wireless coverage.",
+     "text": "Wi-Fi cuts out in some aisles.",
      "box": [
       5.0,
       55.85278,
@@ -873,7 +849,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-02.central.body3",
-     "text": "Peak congestion and shared traffic increase the conditions to test.",
+     "text": "Test the shared network at peak traffic.",
      "box": [
       5.0,
       62.95278,
@@ -881,11 +857,7 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      7,
-      3
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-02.central.visual.label.01",
@@ -962,7 +934,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-02.south.body2",
-     "text": "The local network is available. Outside connectivity is restricted.",
+     "text": "Local network available. Outside connections restricted.",
      "box": [
       5.0,
       53.51944,
@@ -972,13 +944,13 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      6,
+      3,
       3
      ]
     },
     {
      "id": "SLD-L03-02.south.body3",
-     "text": "Local support is limited and replacement lead times are long.",
+     "text": "Limited local support. Long waits for replacement parts.",
      "box": [
       5.0,
       65.28611,
@@ -988,8 +960,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      7,
-      3
+      3,
+      5
      ]
     },
     {
@@ -1067,7 +1039,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-03.request.body2",
-     "text": "Find where the model computes its suggestion.",
+     "text": "Where does the model run?",
      "box": [
       5.0,
       55.85278,
@@ -1079,7 +1051,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-03.request.body3",
-     "text": "Trace the result to the permitted decision interface.",
+     "text": "Who may receive the route suggestion?",
      "box": [
       5.0,
       62.95278,
@@ -1087,11 +1059,7 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      7,
-      1
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-03.request.visual.label.01",
@@ -1156,7 +1124,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-03.options.body1",
-     "text": "A: remote inference using the raw frame. B: a site server.",
+     "text": "A. Remote service using the raw image. B. Server inside the factory.",
      "box": [
       5.0,
       46.41944,
@@ -1166,13 +1134,13 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      10,
-      1
+      7,
+      5
      ]
     },
     {
      "id": "SLD-L03-03.options.body2",
-     "text": "C: onboard inference, with limited management traffic only where separately allowed.",
+     "text": "C. Onboard model with limited management traffic only if separately approved.",
      "box": [
       5.0,
       58.18611,
@@ -1188,7 +1156,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-03.options.body3",
-     "text": "D: hold the new function or release.",
+     "text": "D. Hold the new function or update.",
      "box": [
       5.0,
       69.95278,
@@ -1273,7 +1241,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-03.labels.body1",
-     "text": "Local describes a location relative to a boundary.",
+     "text": "Local to the robot or the factory?",
      "box": [
       5.0,
       48.75278,
@@ -1285,7 +1253,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-03.labels.body2",
-     "text": "Edge can mean onboard processing or a nearby shared computer.",
+     "text": "Edge computing can happen on the robot or a nearby shared computer.",
      "box": [
       5.0,
       55.85278,
@@ -1295,8 +1263,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      8,
-      2
+      7,
+      5
      ]
     },
     {
@@ -1374,7 +1342,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-04.latency.body1",
-     "text": "Latency is the time from a request to its usable result.",
+     "text": "Latency measures the wait from request to usable result.",
      "box": [
       5.0,
       44.08611,
@@ -1384,13 +1352,13 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      10,
-      1
+      6,
+      3
      ]
     },
     {
      "id": "SLD-L03-04.latency.body2",
-     "text": "Define the workload and the conditions of the comparison.",
+     "text": "Compare like workloads and conditions.",
      "box": [
       5.0,
       55.85278,
@@ -1398,15 +1366,11 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      8,
-      1
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-04.latency.body3",
-     "text": "Fallback means the allowed backup behavior when a response is late or missing.",
+     "text": "A fallback defines what’s allowed when an answer arrives late or never arrives.",
      "box": [
       5.0,
       67.61944,
@@ -1483,7 +1447,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-04.percentile.body1",
-     "text": "The 95th percentile is the time at or below which about 95% of the measured response times fall.",
+     "text": "About 95% of measured response times fall at or below the 95th percentile (p95).",
      "box": [
       5.0,
       44.08611,
@@ -1493,13 +1457,13 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      10,
+      6,
       8
      ]
     },
     {
      "id": "SLD-L03-04.percentile.body2",
-     "text": "Report the sample and method. Count missing results separately.",
+     "text": "Report the sample and method. Count missing responses separately.",
      "box": [
       5.0,
       55.85278,
@@ -1509,13 +1473,13 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      7,
-      2
+      5,
+      4
      ]
     },
     {
      "id": "SLD-L03-04.percentile.body3",
-     "text": "Schematic illustration. No measured sample is supplied.",
+     "text": "Illustration only. No test data.",
      "box": [
       5.0,
       67.61944,
@@ -1523,11 +1487,7 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      6,
-      1
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-04.percentile.visual.label.01",
@@ -1592,7 +1552,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-04.target.body1",
-     "text": "Fictional target: route recommendations at or below 150 milliseconds (ms) p95 under a defined peak load.",
+     "text": "Meridian’s fictional target under peak load is a p95 of 150 milliseconds or less for route suggestions.",
      "box": [
       5.0,
       44.08611,
@@ -1604,12 +1564,12 @@ const LESSON = {
      "lines": [
       6,
       8,
-      2
+      3
      ]
     },
     {
      "id": "SLD-L03-04.target.body2",
-     "text": "No measured result is supplied.",
+     "text": "No measured result yet.",
      "box": [
       5.0,
       60.51944,
@@ -1621,7 +1581,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-04.target.body3",
-     "text": "Late and missing responses need a bounded fallback.",
+     "text": "Define a fallback for late or missing replies.",
      "box": [
       5.0,
       67.61944,
@@ -1629,11 +1589,7 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      7,
-      1
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-04.target.visual.label.01",
@@ -1698,7 +1654,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-04.whole_path.body1",
-     "text": "Proposed start: request and required input available at the origin.",
+     "text": "Start with the request and input ready at the source.",
      "box": [
       5.0,
       46.41944,
@@ -1708,13 +1664,13 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      6,
-      4
+      7,
+      3
      ]
     },
     {
      "id": "SLD-L03-04.whole_path.body2",
-     "text": "Proposed end: a usable suggestion reaches the decision interface.",
+     "text": "Stop when the decision system receives a usable suggestion.",
      "box": [
       5.0,
       58.18611,
@@ -1724,8 +1680,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      7,
-      2
+      6,
+      3
      ]
     },
     {
@@ -1827,7 +1783,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-05.refusal.body2",
-     "text": "Independent controls enforce stop, speed and collision limits.",
+     "text": "Independent controls enforce stops, speed limits and collision safeguards.",
      "box": [
       5.0,
       55.85278,
@@ -1837,8 +1793,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      6,
-      2
+      4,
+      5
      ]
     },
     {
@@ -1916,7 +1872,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-05.update.body1",
-     "text": "Over-the-air, or OTA, means delivering a software update through a network.",
+     "text": "Over-the-air (OTA) updates deliver software over a network.",
      "box": [
       5.0,
       44.08611,
@@ -1926,13 +1882,13 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      7,
+      4,
       4
      ]
     },
     {
      "id": "SLD-L03-05.update.body2",
-     "text": "A plausible location does not establish release eligibility.",
+     "text": "Placement doesn’t authorize an update.",
      "box": [
       5.0,
       55.85278,
@@ -1940,15 +1896,11 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      7,
-      1
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-05.update.body3",
-     "text": "Identify the exact version, devices and authorized change.",
+     "text": "Check the version, devices and who can authorize the change.",
      "box": [
       5.0,
       67.61944,
@@ -1958,8 +1910,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      7,
-      1
+      6,
+      4
      ]
     },
     {
@@ -2025,7 +1977,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-05.recovery.body1",
-     "text": "A first group limits the scope of a proposed change.",
+     "text": "A smaller rollout limits exposure.",
      "box": [
       5.0,
       46.41944,
@@ -2033,11 +1985,7 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      9,
-      1
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-05.recovery.body2",
@@ -2053,7 +2001,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-05.recovery.body3",
-     "text": "Recovery evidence must show that the restored setup works under the required conditions.",
+     "text": "Verify the restored setup under the required operating conditions.",
      "box": [
       5.0,
       65.28611,
@@ -2063,8 +2011,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      7,
-      6
+      6,
+      3
      ]
     },
     {
@@ -2130,7 +2078,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-06.intro.body1",
-     "text": "Practice: a small fleet decision card.",
+     "text": "Practice together on a fleet decision card.",
      "box": [
       5.0,
       46.41944,
@@ -2142,7 +2090,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-06.intro.body2",
-     "text": "Individual: an Industrial Edge Deployment and OTA Gate Decision Tree.",
+     "text": "Individual: Industrial Edge Deployment and OTA Gate Decision Tree.",
      "box": [
       5.0,
       53.51944,
@@ -2152,13 +2100,13 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      6,
-      4
+      4,
+      5
      ]
     },
     {
      "id": "SLD-L03-06.intro.body3",
-     "text": "Team: compare individual work and document the merge.",
+     "text": "Team: compare trees and document what you combined.",
      "box": [
       5.0,
       65.28611,
@@ -2168,8 +2116,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      7,
-      1
+      5,
+      3
      ]
     },
     {
@@ -2247,7 +2195,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-06.requirements.body2",
-     "text": "Add a 100–175 word return-on-investment note, the course evidence boundary and any required AI-use disclosure.",
+     "text": "Include a 100–175 word return-on-investment note, the course evidence boundary and any required AI-use disclosure.",
      "box": [
       5.0,
       51.18611,
@@ -2257,14 +2205,14 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
+      5,
       6,
-      7,
-      2
+      4
      ]
     },
     {
      "id": "SLD-L03-06.requirements.body3",
-     "text": "Compare actual local, edge, private, cloud, hybrid and no-AI options. Explain inapplicable categories.",
+     "text": "Compare local, edge, private, cloud, hybrid and no-AI options. Explain any that don’t fit.",
      "box": [
       5.0,
       67.61944,
@@ -2274,8 +2222,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      7,
-      6
+      6,
+      8
      ]
     },
     {
@@ -3637,7 +3585,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-13.incomplete.body1",
-     "text": "Decision-tree field: recovery evidence.",
+     "text": "Decision tree: recovery evidence",
      "box": [
       5.0,
       51.08611,
@@ -3649,7 +3597,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-13.incomplete.body2",
-     "text": "Observed restoration result: not supplied.",
+     "text": "No recovery result has been reported.",
      "box": [
       5.0,
       58.18611,
@@ -3661,7 +3609,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-13.incomplete.body3",
-     "text": "Which observation would help fill this field?",
+     "text": "What would count as proof?",
      "box": [
       5.0,
       65.28611,
@@ -3972,7 +3920,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-14.update.body1",
-     "text": "Keep the proposed placement separate from permission to update.",
+     "text": "Separate placement from release approval.",
      "box": [
       5.0,
       44.08611,
@@ -3980,11 +3928,7 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      6,
-      3
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-14.update.body2",
@@ -4004,7 +3948,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-14.update.body3",
-     "text": "Record the missing check and the condition for reconsideration.",
+     "text": "Which missing check could change your decision?",
      "box": [
       5.0,
       67.61944,
@@ -4014,8 +3958,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      8,
-      1
+      5,
+      2
      ]
     },
     {
@@ -4396,7 +4340,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-16.release_gap.body1",
-     "text": "An available input leaves the update decision open.",
+     "text": "Does a fresh image justify an update?",
      "box": [
       5.0,
       44.08611,
@@ -4404,15 +4348,11 @@ const LESSON = {
       8.50278
      ],
      "role": "Body",
-     "align": "left",
-     "lines": [
-      7,
-      1
-     ]
+     "align": "left"
     },
     {
      "id": "SLD-L03-16.release_gap.body2",
-     "text": "Which configuration, monitoring and restoration evidence is missing?",
+     "text": "Which checks are missing for the setup, monitoring or recovery?",
      "box": [
       5.0,
       55.85278,
@@ -4422,13 +4362,13 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      5,
+      7,
       3
      ]
     },
     {
      "id": "SLD-L03-16.release_gap.body3",
-     "text": "Keep the release conditional or held where a blocking check remains open.",
+     "text": "“I would hold the update until ___ because ___.”",
      "box": [
       5.0,
       67.61944,
@@ -4438,8 +4378,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      8,
-      4
+      7,
+      2
      ]
     },
     {
@@ -4615,7 +4555,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-17.deferred.body1",
-     "text": "Decide where the fleet model could run.",
+     "text": "Central has 50 robots. Where could AI run?",
      "box": [
       5.0,
       46.41944,
@@ -4627,7 +4567,7 @@ const LESSON = {
     },
     {
      "id": "SLD-L03-17.deferred.body2",
-     "text": "Decide which robots, if any, have enough evidence to receive its update.",
+     "text": "Which robots, if any, have enough evidence for the update?",
      "box": [
       5.0,
       53.51944,
@@ -4637,8 +4577,8 @@ const LESSON = {
      "role": "Body",
      "align": "left",
      "lines": [
-      7,
-      5
+      6,
+      4
      ]
     },
     {
