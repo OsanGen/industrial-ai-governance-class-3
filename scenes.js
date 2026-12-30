@@ -51,8 +51,10 @@ const Studio = (() => {
     const left = tile(names[1], l[1]);
     const right = tile(names[2], l.at(-1));
     const art = row('studio-art fork', source);
-    const wire = (state, caption) => row('branch-edge', pathLine(state), ...(caption ? [caption] : []));
-    const mode = kind === 'prediction' ? 'question-cut' : kind === 'fork' ? 'question' : 'available';
+    const wire = (state, caption) =>
+      row('branch-edge', pathLine(state), ...(caption ? [caption] : []));
+    const mode =
+      kind === 'prediction' ? 'question-cut' : kind === 'fork' ? 'question' : 'available';
     art.append(
       row(
         'branches',
@@ -93,7 +95,11 @@ const Studio = (() => {
         row('boundary-row', label, pathLine(i ? 'unresolved' : gate ? 'interrupted' : 'question')),
       );
     const places = names.map((name, i) => (gate ? model(name) : tile(name, l[3 + i])));
-    return row('studio-art boundary-art', row('bound-paths', ...gateRows), row('places', ...places));
+    return row(
+      'studio-art boundary-art',
+      row('bound-paths', ...gateRows),
+      row('places', ...places),
+    );
   }
   function compose(kind, names, items) {
     const l = items.map(label);
@@ -184,10 +190,35 @@ const Studio = (() => {
       item.textContent = item.textContent;
     }
     const text = row('studio-copy', ...body);
+    const title = page.querySelector('h1');
     page.classList.add('directed', 'view-' + kind);
-    if (kind === 'opener' || kind === 'site' || kind === 'ending')
-      text.prepend(page.querySelector('h1'));
     page.dataset.scene = s.key.split('.')[1];
+    page.style.setProperty('--wash', title.style.getPropertyValue('--accent'));
+    if (kind === 'opener' || kind === 'site' || kind === 'ending') {
+      text.prepend(title);
+    } else if (['panorama', 'sequence', 'journey', 'trio', 'review'].includes(kind)) {
+      page.classList.add('wide');
+    } else if (!['requirements', 'assignment_location', 'options'].includes(page.dataset.scene)) {
+      // Keep the prompt and its heading together, anchored opposite the diagram.
+      page.classList.add('split');
+      text.prepend(title);
+      if (body.at(-1)?.textContent.endsWith('?')) body.at(-1).classList.add('prompt');
+    }
+    if (page.dataset.scene === 'options') {
+      // The source groups A and B in one paragraph. Preserve its text and reading ID.
+      for (const item of body) {
+        const choices = item.textContent.split(/ (?=[A-D]\. )/);
+        item.replaceChildren();
+        choices.forEach((choice, index) => {
+          const line = el('placement-line', 'span');
+          const letter = el('letter', 'span');
+          letter.textContent = choice.slice(0, 2);
+          line.append(letter, choice.slice(2));
+          if (index) item.append(' ');
+          item.append(line);
+        });
+      }
+    }
     f.replaceWith(row('composition', text, art));
   }
   function decorateDemo(page, s) {
@@ -203,7 +234,8 @@ const Studio = (() => {
       else robots.replaceChildren(...names.map(model));
     }
     const nets = page.querySelectorAll('.network');
-    if (s.step === 5 && !nets.length) page.querySelector('.summary .model').replaceWith(model(names[0]));
+    if (s.step === 5 && !nets.length)
+      page.querySelector('.summary .model').replaceWith(model(names[0]));
     for (const [i, path] of [...nets].entries()) {
       const selection = s.step === 3 ? (i ? 'C' : 'B') : s.step === 2 ? s.inspect : s.choice;
       path.classList.add('illustrated');

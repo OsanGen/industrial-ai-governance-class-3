@@ -1,0 +1,227 @@
+#speaker-toggle {
+  padding: 10px 13px;
+  white-space: nowrap;
+  color: #164868;
+  border: 1px solid #a5c8df;
+  background: #eef7fe;
+  gap: 7px;
+}
+#speaker-toggle:hover {
+  background: #dceffc;
+}
+#speaker-toggle[aria-expanded='true'] {
+  color: white;
+  background: #174667;
+  border-color: #174667;
+}
+#speaker-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  color: #162f49;
+  background: #f7fafc;
+  border-left: 1px solid #d5e1eb;
+}
+.show-notes {
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 31vw, 480px);
+}
+.show-notes #viewport {
+  grid-area: 1 / 1;
+}
+.show-notes #speaker-panel {
+  grid-area: 1 / 2;
+}
+.show-notes #controls {
+  grid-column: 1/-1;
+  opacity: 1;
+}
+#speaker-panel header {
+  padding: 12px 16px 12px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #d5e1eb;
+  background: white;
+  font-size: 15px;
+}
+#speaker-count {
+  font-size: 13px;
+  font-weight: 650;
+  color: #476883;
+  font-variant-numeric: tabular-nums;
+}
+#speaker-close {
+  font-size: 24px;
+  font-weight: 400;
+  margin-left: auto;
+  min-height: 36px;
+  padding: 3px 10px;
+}
+#speaker-content {
+  padding: 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+#speaker-content h2 {
+  font:
+    700 24px/1.22 Sora,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.035em;
+}
+#speaker-content section {
+  margin-top: 22px;
+}
+#speaker-content h3 {
+  font:
+    700 12px/1.4 Inter,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #245f80;
+  margin-bottom: 6px;
+}
+#speaker-content p {
+  font:
+    400 18px/1.5 Inter,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.01em;
+}
+#speaker-content .speaker-cue {
+  background: #fff4d2;
+  border-left: 4px solid #e7b54b;
+  padding: 14px 16px;
+  color: #443716;
+}
+#speaker-content .speaker-cue h3 {
+  color: #765212;
+}
+#speaker-content .speaker-cue p,
+#speaker-content details p {
+  font-size: 16px;
+}
+#speaker-content details {
+  margin-top: 20px;
+  padding: 16px 0;
+  border-top: 1px solid #d5e1eb;
+}
+#speaker-content summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+#speaker-content details p {
+  margin-top: 10px;
+}
+@media screen and (max-width: 1100px) {
+  #route,
+  .movement #back span {
+    display: none;
+  }
+  #controls {
+    padding-inline: 10px;
+  }
+}
+@media screen and (max-width: 850px) {
+  #controls {
+    flex-wrap: wrap;
+  }
+  #middle:has(#extra:not([hidden])) {
+    width: 100%;
+    order: -1;
+    justify-content: space-between;
+    padding-inline: 4px;
+  }
+}
+@media screen and (max-width: 800px) and (orientation: portrait) {
+  .show-notes {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.15fr) auto;
+  }
+  .show-notes #speaker-panel {
+    grid-area: 2/1;
+    border-left: 0;
+    border-top: 1px solid #c1d2e1;
+  }
+  #speaker-panel header {
+    padding: 6px 12px 6px 16px;
+  }
+  #speaker-content {
+    padding: 16px;
+  }
+  #speaker-content h2 {
+    font-size: 20px;
+  }
+  #speaker-content p {
+    font-size: 17px;
+  }
+  #speaker-content section {
+    margin-top: 14px;
+  }
+}
+@media screen and (max-width: 680px) {
+  #controls #speaker-toggle {
+    padding: 8px;
+    font-size: 13px;
+  }
+  #speaker-toggle svg {
+    display: none;
+  }
+  #controls .tools {
+    gap: 2px;
+  }
+}
+@media screen and (max-width: 420px) {
+  #controls {
+    padding-inline: 4px;
+    gap: 2px;
+  }
+  #controls #speaker-toggle {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  #controls #next,
+  #controls #back,
+  #controls .picker,
+  #controls #tools {
+    padding-inline: 6px;
+  }
+  #middle {
+    gap: 4px;
+  }
+}
+@media screen and (max-width: 365px) {
+  #controls #speaker-toggle {
+    white-space: normal;
+    width: 64px;
+    line-height: 1.05;
+  }
+}
+@media screen and (orientation: landscape) and (max-height: 520px) {
+  .show-notes {
+    grid-template-columns: minmax(0, 1fr) 42%;
+  }
+  #speaker-panel header {
+    padding: 4px 8px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  #speaker-content {
+    padding: 12px;
+  }
+  #speaker-content p {
+    font-size: 16px;
+  }
+}
+@media print {
+  #speaker-panel,
+  #speaker-toggle {
+    display: none !important;
+  }
+  body.show-notes {
+    display: block;
+  }
+}

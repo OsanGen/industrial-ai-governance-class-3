@@ -122,6 +122,8 @@
     Deck.fillIndex(el('jump'),s,allowed);
     el('route').textContent = info.label;
     el('count').textContent = info.count;
+    el('controls').style.setProperty('--progress', Deck.isCurrent(s) && !s.preview
+      ? (100 * (info.index + 1) / LESSON.routes[s.route].length) + '%' : '0%');
     el('back').disabled = info.first;
     el('next').disabled = info.last;
     el('next').querySelector('span').textContent = info.next;
