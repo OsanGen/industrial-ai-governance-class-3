@@ -26,7 +26,7 @@
     #stage a{display:block;padding:18px;border-radius:10px;background:#dceffd}
   </style></noscript>
   <link rel="stylesheet" href="speaker.css">
-  <script defer src="speaker.js"></script>
+  <script defer src="speaker-link.js"></script>
 </head>
 <body>
   <main id="viewport" aria-label="Industrial AI Governance, Lesson 3">
@@ -34,19 +34,13 @@
       <noscript><a href="current-class.pdf">Open the 44-page reading copy</a></noscript>
     </article>
   </main>
-  <aside id="speaker-panel" hidden aria-label="Speaker notes">
-    <header><strong>Speaker notes</strong><span id="speaker-count"></span>
-      <button id="speaker-close" aria-label="Close speaker notes">×</button>
-    </header>
-    <div id="speaker-content" tabindex="0"></div>
-  </aside>
   <nav id="controls" aria-label="Presentation controls">
     <div class="tools">
       <label class="picker">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="6" height="6" rx="1"/><rect x="3" y="14" width="6" height="6" rx="1"/><path d="M13 6h8m-8 3h5m-5 7h8m-8 3h5"/></svg>
         <span>Slides</span><select id="jump" aria-label="Jump to a slide"></select>
       </label>
-      <button id="speaker-toggle" aria-controls="speaker-panel" aria-expanded="false" aria-keyshortcuts="N" title="Speaker notes (N)">
+      <button id="speaker-toggle" aria-keyshortcuts="N" title="Open speaker notes in a new tab (N)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h4"/></svg>
         Speaker notes
       </button>
@@ -77,6 +71,7 @@
   </dialog>
   <p id="update" role="status" class="sr"></p>
   <p id="warning" role="alert" hidden></p>
+  <p id="notes-blocked" role="alert" hidden>Allow new tabs for this site, then click Speaker notes again.</p>
 </body>
 </html>
 

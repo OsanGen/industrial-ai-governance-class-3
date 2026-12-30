@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Speaker notes · Class 3</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="fonts.css" />
+    <link rel="stylesheet" href="speaker-view.css" />
+    <script defer src="speaker.js?v=tab1"></script>
+  </head>
+  <body>
+    <main id="speaker-panel">
+      <header>
+        <div class="row">
+          <span class="brand" aria-hidden="true"></span><b>Speaker notes</b
+          ><span id="speaker-count"></span>
+        </div>
+      </header>
+      <div id="speaker-scroll">
+        <p id="speaker-status" role="status">Connecting to the presentation…</p>
+        <article id="speaker-content" aria-live="polite" aria-atomic="true"></article>
+      </div>
+      <nav aria-label="Control presentation">
+        <div class="row">
+          <button id="notes-back" disabled>← Previous</button>
+          <span id="sync">Class 3</span>
+          <button id="notes-next" disabled>Next →</button>
+        </div>
+      </nav>
+    </main>
+  </body>
+</html>

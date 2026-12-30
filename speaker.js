@@ -470,62 +470,77 @@
     "Invite one evidence question. Return once to SLD-L03-16.observe."
   ]
 };
-  const byId = id => document.getElementById(id);
-  const stage = byId('stage');
-  const panel = byId('speaker-panel');
-  const toggle = byId('speaker-toggle');
-  const body = byId('speaker-content');
-
-  function element(tag, text) {
-    const node = document.createElement(tag);
-    node.textContent = text;
+  const get=id=>document.getElementById(id);
+  const panel=get('speaker-panel'), body=get('speaker-content');
+  const channel=location.hash.slice(1);
+  const file=location.protocol==='file:';
+  const origin=file?'*':location.origin;
+  const deck=window.opener;
+  let last='';
+  function element(tag,text) {
+    const node=document.createElement(tag);
+    node.textContent=text;
     return node;
   }
-  function refresh() {
-    if (panel.hidden || !stage.dataset.key) return;
-    const key = stage.dataset.key;
-    const preview = !!stage.querySelector('.preview');
-    panel.dataset.key = key;
-    byId('speaker-count').textContent = byId('count').textContent;
-    const title = stage.querySelector('h1')?.textContent || 'Activity 3 preview';
-    body.replaceChildren(element('h2',title));
-    const script = preview ? [null,null,null,'Show only the landing page. Return to the final announcement.'] : scripts[key];
+  function render(s) {
+    const signature=JSON.stringify(s);
+    if (signature===last) return;
+    last=signature;
+    const script=s.preview?[null,null,null,'Show only the landing page. Return to the final announcement.']:scripts[s.key];
     if (!script) return;
-    const labels = ['Say','Ask','Transition','Presenter cue'];
-    script.forEach((text,i) => {
+    panel.dataset.key=s.key;
+    get('speaker-status').hidden=true;
+    get('sync').textContent='Synced';
+    get('speaker-count').textContent=s.count;
+    get('notes-back').disabled=s.first;
+    get('notes-next').disabled=s.last;
+    get('notes-next').textContent=s.next+(s.last?'':' →');
+    document.title='Speaker notes · '+s.count+' · '+s.title;
+    body.replaceChildren(element('h1',s.title));
+    const labels=['Say','Ask','Transition','Presenter cue'];
+    script.forEach((text,i)=>{
       if (!text) return;
-      const section = document.createElement('section');
-      if (i === 3) section.className = 'speaker-cue';
-      section.append(element('h3',labels[i]),element('p',text));
+      const section=document.createElement('section');
+      if (i===3) section.className='speaker-cue';
+      section.append(element('h2',labels[i]),element('p',text));
       body.append(section);
     });
-    const items = [...stage.querySelectorAll('[data-read]')].filter(node => node.tagName !== 'H1');
-    if (items.length) {
-      const details = document.createElement('details');
+    if (s.lines.length) {
+      const details=document.createElement('details');
       details.append(element('summary','Slide text'));
-      for (const item of items) details.append(element('p',item.textContent));
+      for (const line of s.lines) details.append(element('p',line));
       body.append(details);
     }
-    body.scrollTop = 0;
+    get('speaker-scroll').scrollTop=0;
   }
-  function setOpen(open) {
-    panel.hidden = !open;
-    toggle.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('show-notes',open);
-    if (open) refresh();
-    else toggle.focus({preventScroll:true});
-  }
-  toggle.onclick = () => setOpen(panel.hidden);
-  byId('speaker-close').onclick = () => setOpen(false);
-  document.addEventListener('keydown',event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || byId('options').open ||
-        event.target.matches('select,input,textarea,[contenteditable]')) return;
-    if (event.key.toLowerCase() === 'n' || (event.key === 'Escape' && !panel.hidden)) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      if (!event.repeat) setOpen(panel.hidden);
+  function send(type) {
+    if (!deck || deck.closed || !channel) {
+      get('speaker-status').textContent='Open Speaker notes from the Class 3 presentation to reconnect.';
+      get('speaker-status').hidden=false;
+      get('sync').textContent='Disconnected';
+      get('notes-next').disabled=get('notes-back').disabled=true;
+      return;
     }
-  },true);
-  // Observe only the player commit, never animation frames or note changes.
-  new MutationObserver(refresh).observe(stage,{childList:true,attributes:true,attributeFilter:['data-key']});
+    deck.postMessage({type,channel},origin);
+  }
+  window.addEventListener('message',event=>{
+    if (event.source!==deck || (!file && event.origin!==origin) ||
+        event.data?.channel!==channel || event.data.type!=='slide') return;
+    render(event.data.snapshot);
+  });
+  get('notes-back').onclick=()=>send('back');
+  get('notes-next').onclick=()=>send('next');
+  window.addEventListener('keydown',event=>{
+    if (event.altKey||event.ctrlKey||event.metaKey||event.shiftKey) return;
+    const action={ArrowRight:'next',ArrowLeft:'back',PageDown:'next',PageUp:'back'}[event.key];
+    if (action) {
+      event.preventDefault();
+      get('notes-'+action).click();
+    }
+  });
+  // Reattach after either tab reloads, without interrupting the speaker's scroll position.
+  window.addEventListener('focus',()=>send('ready'));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) send('ready');});
+  setInterval(()=>send('ready'),1500);
+  send('ready');
 })();
